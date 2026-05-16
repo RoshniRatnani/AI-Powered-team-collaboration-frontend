@@ -1,1 +1,57 @@
-<p>signup works!</p>
+<div class="container-fluid vh-100 d-flex justify-content-center align-items-center bg-light">
+  <div class="card shadow p-4" style="width: 100%; max-width: 450px;">
+    <h2 class="text-center mb-4">Signup</h2>
+    <form [formGroup]='signupForm'>
+      <!-- Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label">
+          Full Name
+        </label>
+        <input type="text" class="form-control" formControlName='name' id="name" placeholder="Enter your full name">
+        <div class='text-danger' *ngIf="signupForm.get('name')?.hasError('required') && isSubmitted">This field is required</div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">
+          Email Address
+        </label>
+        <input type="email" class="form-control" formControlName='email' id="email" placeholder="Enter your email">
+        <div class='text-danger' *ngIf="signupForm.get('email')?.hasError('required') && isSubmitted">This field is required</div>
+        <div class='text-danger' *ngIf="signupForm.get('email')?.hasError('email') && isSubmitted">Enter valid email address</div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">
+          Password
+        </label>
+        <input type="password" class="form-control" formControlName='password' id="password" placeholder="Enter your password">
+        <div class='text-danger' *ngIf="signupForm.get('password')?.hasError('required') && isSubmitted">This field is required</div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">
+          Confirm Password
+        </label>
+        <input type="password" class="form-control" formControlName='confirmPassword' id="confirmPassword" placeholder="Confirm your password">
+        <div class='text-danger' *ngIf="signupForm.get('confirmPassword')?.hasError('required') && isSubmitted">This field is required</div>
+        <div class='text-danger' *ngIf="signupForm.get('confirmPassword')?.hasError('passwordMismatch') && isSubmitted">Password does not match</div>
+      </div>
+
+      <!-- Signup Button -->
+      <button type="submit" class="btn btn-primary w-100 mb-3" (click)="signUp()">
+        Sign Up
+      </button>
+
+      <!-- Login Redirect -->
+      <div class="text-center">
+        <span>Already have an account?</span>
+        <a routerLink="/login" class="text-decoration-none ms-1 cursor-pointer">
+          Login
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

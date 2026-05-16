@@ -1,1 +1,51 @@
-<p>login works!</p>
+<div class="container-fluid vh-100 d-flex justify-content-center align-items-center bg-light">
+  <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+    <h2 class="text-center mb-4">Login</h2>
+    <form [formGroup]='loginForm'>
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">
+          Email Address
+        </label>
+        <input type="email" formControlName="email" class="form-control" id="email" placeholder="Enter your email">
+        <div class='text-danger' *ngIf="loginForm.get('email')?.hasError('required') && isSubmitted">This field is required</div>
+        <div class='text-danger' *ngIf="loginForm.get('email')?.hasError('email') && isSubmitted">Enter valid email address</div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">
+          Password
+        </label>
+        <input type="password" class="form-control" formControlName="password" id="password" placeholder="Enter your password">
+        <div class='text-danger' *ngIf="loginForm.get('password')?.hasError('required') && isSubmitted">This field is required</div>
+      </div>
+
+      <!-- Remember Me + Forgot Password -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="rememberMe">
+          <label class="form-check-label" for="rememberMe">
+            Remember Me
+          </label>
+        </div>
+        <a routerLink="/forgot-password" class="text-decoration-none cursor-pointer">
+          Forgot Password?
+        </a>
+      </div>
+
+      <!-- Login Button -->
+      <button type="submit" class="btn btn-primary w-100 mb-3" (click)="userLogin()">
+        Login
+      </button>
+
+      <!-- Signup -->
+      <div class="text-center">
+        <span>Don't have an account?</span>
+        <a routerLink="/sign-up" class="text-decoration-none ms-1 cursor-pointer">
+          Sign Up
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

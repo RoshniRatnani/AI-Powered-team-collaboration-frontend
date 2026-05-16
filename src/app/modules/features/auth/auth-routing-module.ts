@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { Login } from './pages/login/login';
-import { Signup } from './pages/signup/signup';
+import { SignupComponent } from './pages/signup/signup';
 import { ForgotPassword } from './pages/forgot-password/forgot-password';
 import { ResetPassword } from './pages/reset-password/reset-password';
 
@@ -17,7 +17,7 @@ const routes: Routes = [
   },
   {
     path:'sign-up',
-    component: Signup
+    component: SignupComponent
   },
   {
     path:'forgot-password',
